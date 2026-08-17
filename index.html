@@ -1,0 +1,1235 @@
+```html
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NOVA — Intelligence, Reimagined.</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #070811;
+    --panel: rgba(18,20,35,.78);
+    --panel-light: rgba(255,255,255,.055);
+    --border: rgba(255,255,255,.09);
+    --text: #f5f5fa;
+    --muted: #8e91a7;
+    --accent: #8b6cff;
+    --accent-2: #43c8ff;
+    --success: #48e0a4;
+    --danger: #ff647c;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(88,64,190,.28),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(35,150,210,.18),
+            transparent 30%
+        ),
+        var(--bg);
+    color: var(--text);
+    overflow: hidden;
+}
+
+.app {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+}
+
+.sidebar {
+    width: 245px;
+    padding: 28px 18px;
+    background: rgba(8,9,18,.78);
+    border-right: 1px solid var(--border);
+    backdrop-filter: blur(24px);
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 10px;
+    margin-bottom: 45px;
+}
+
+.nova-symbol {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background:
+        radial-gradient(circle at 35% 30%,#fff,transparent 12%),
+        linear-gradient(135deg,var(--accent),var(--accent-2));
+    box-shadow: 0 0 25px rgba(139,108,255,.35);
+    position: relative;
+}
+
+.nova-symbol::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: white;
+    border-radius: 50%;
+    top: 16px;
+    left: 17px;
+    box-shadow: 0 0 15px white;
+}
+
+.brand-name {
+    font-size: 21px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.brand-tagline {
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav-button {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 13px 15px;
+    border-radius: 13px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .25s ease;
+}
+
+.nav-button:hover {
+    background: var(--panel-light);
+    color: var(--text);
+    transform: translateX(2px);
+}
+
+.nav-button.active {
+    background: rgba(139,108,255,.14);
+    color: white;
+    box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.clear-button {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.035);
+    color: var(--muted);
+    padding: 11px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: left;
+    margin-bottom: 10px;
+    transition: .25s;
+}
+
+.clear-button:hover {
+    color: white;
+    background: rgba(255,100,124,.08);
+    border-color: rgba(255,100,124,.35);
+}
+
+.version {
+    color: #5e6175;
+    font-size: 11px;
+    padding: 12px 15px;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    height: 76px;
+    padding: 0 30px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(7,8,17,.45);
+    backdrop-filter: blur(20px);
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 13px var(--success);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: .45; }
+}
+
+.top-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.language-button,
+.icon-button {
+    border: 1px solid var(--border);
+    background: var(--panel-light);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.icon-button {
+    font-size: 16px;
+    padding: 7px 11px;
+}
+
+.icon-button.active {
+    background: rgba(139,108,255,.18);
+    border-color: rgba(139,108,255,.5);
+}
+
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 42px;
+}
+
+.welcome {
+    margin-bottom: 28px;
+}
+
+.welcome-small {
+    color: var(--accent-2);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.welcome h1 {
+    font-size: clamp(28px,4vw,43px);
+    line-height: 1.1;
+    margin-bottom: 9px;
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.chat {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px 4px 20px;
+    scrollbar-width: thin;
+}
+
+.message {
+    max-width: 720px;
+    padding: 16px 19px;
+    border-radius: 18px;
+    margin-bottom: 14px;
+    line-height: 1.7;
+    font-size: 14px;
+    animation: appear .35s ease;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.nova-message {
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    color: #e9e9f2;
+}
+
+.user-message {
+    margin-left: auto;
+    background: linear-gradient(
+        135deg,
+        rgba(113,82,225,.9),
+        rgba(56,147,211,.85)
+    );
+    color: white;
+}
+
+.thinking {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.thinking span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-2);
+    animation: thinking 1.2s infinite;
+}
+
+.thinking span:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.thinking span:nth-child(3) {
+    animation-delay: .3s;
+}
+
+@keyframes thinking {
+    0%,60%,100% {
+        opacity: .3;
+        transform: translateY(0);
+    }
+    30% {
+        opacity: 1;
+        transform: translateY(-4px);
+    }
+}
+
+.input-wrapper {
+    display: flex;
+    gap: 10px;
+    padding-top: 10px;
+}
+
+.input-box {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.045);
+    border-radius: 17px;
+    padding: 5px 7px 5px 18px;
+    transition: .25s;
+}
+
+.input-box:focus-within {
+    border-color: rgba(139,108,255,.65);
+    box-shadow: 0 0 0 3px rgba(139,108,255,.08);
+}
+
+#messageInput {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    padding: 13px 5px;
+    font-size: 14px;
+}
+
+#messageInput::placeholder {
+    color: #686b7e;
+}
+
+.voice-button,
+.send-button {
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 13px;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+    transition: .25s ease;
+}
+
+.voice-button {
+    background: rgba(255,255,255,.08);
+    margin-right: 4px;
+}
+
+.voice-button:hover,
+.voice-button.active {
+    background: rgba(139,108,255,.35);
+    box-shadow: 0 0 18px rgba(139,108,255,.2);
+}
+
+.send-button {
+    background: linear-gradient(
+        135deg,
+        var(--accent),
+        var(--accent-2)
+    );
+}
+
+.send-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(83,116,235,.25);
+}
+
+.send-button:active,
+.voice-button:active {
+    transform: scale(.95);
+}
+
+.send-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+@media(max-width:760px) {
+    .sidebar {
+        display: none;
+    }
+
+    .topbar {
+        padding: 0 18px;
+    }
+
+    .content {
+        padding: 28px 18px;
+    }
+
+    .welcome {
+        margin-bottom: 18px;
+    }
+
+    .message {
+        max-width: 90%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="nova-symbol"></div>
+
+        <div>
+            <div class="brand-name">NOVA</div>
+
+            <div class="brand-tagline">
+                INTELLIGENCE, REIMAGINED.
+            </div>
+        </div>
+
+    </div>
+
+    <nav class="nav">
+
+        <button class="nav-button active">
+            💬 Chat
+        </button>
+
+        <button class="nav-button">
+            🧠 Memory
+        </button>
+
+        <button class="nav-button">
+            📚 Study
+        </button>
+
+        <button class="nav-button">
+            🎯 Goals
+        </button>
+
+        <button class="nav-button">
+            👁️ Vision
+        </button>
+
+        <button class="nav-button">
+            🎙️ Voice
+        </button>
+
+        <button class="nav-button">
+            📊 Analytics
+        </button>
+
+        <button class="nav-button">
+            ⚙️ Settings
+        </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <button
+            class="clear-button"
+            onclick="clearChat()"
+        >
+            🧹 Clear Chat
+        </button>
+
+        <div class="version">
+            NOVA Core • v0.3
+        </div>
+
+    </div>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+
+    <div class="status">
+
+        <span class="status-dot"></span>
+
+        <span id="statusText">
+            NOVA is online
+        </span>
+
+    </div>
+
+    <div class="top-actions">
+
+        <button
+            class="icon-button"
+            id="soundButton"
+            onclick="toggleVoiceOutput()"
+            title="Voice output"
+        >
+            🔊
+        </button>
+
+        <button
+            class="language-button"
+            onclick="toggleLanguage()"
+        >
+            EN / FA
+        </button>
+
+    </div>
+
+</header>
+
+<section class="content">
+
+<div class="welcome">
+
+    <div class="welcome-small">
+        PERSONAL AI ASSISTANT
+    </div>
+
+    <h1 id="welcomeTitle">
+        Intelligence, Reimagined.
+    </h1>
+
+    <p id="welcomeText">
+        A new way to think, learn and create.
+    </p>
+
+</div>
+
+<div
+    class="chat"
+    id="chat"
+>
+</div>
+
+<div class="input-wrapper">
+
+    <div class="input-box">
+
+        <input
+            id="messageInput"
+            type="text"
+            placeholder="Talk to NOVA..."
+            autocomplete="off"
+        >
+
+        <button
+            class="voice-button"
+            id="voiceButton"
+            onclick="startVoiceInput()"
+            title="Voice input"
+        >
+            🎙️
+        </button>
+
+        <button
+            id="sendButton"
+            class="send-button"
+            onclick="sendMessage()"
+            aria-label="Send"
+        >
+            ↑
+        </button>
+
+    </div>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+<script>
+
+/* ================================
+   NOVA CONFIG
+================================ */
+
+const API_URL =
+"https://winter-dust-360enova-ai.farajianelina.workers.dev/";
+
+const input =
+document.getElementById("messageInput");
+
+const chat =
+document.getElementById("chat");
+
+const sendButton =
+document.getElementById("sendButton");
+
+const voiceButton =
+document.getElementById("voiceButton");
+
+const soundButton =
+document.getElementById("soundButton");
+
+const statusText =
+document.getElementById("statusText");
+
+let isPersian = false;
+
+let voiceOutputEnabled = true;
+
+
+/* ================================
+   STARTUP
+================================ */
+
+window.addEventListener(
+    "load",
+    loadChat
+);
+
+
+/* ================================
+   SEND MESSAGE
+================================ */
+
+async function sendMessage() {
+
+    const text =
+    input.value.trim();
+
+    if (
+        !text ||
+        sendButton.disabled
+    ) {
+        return;
+    }
+
+    addMessage(
+        escapeHTML(text),
+        "user-message"
+    );
+
+    input.value = "";
+
+    saveChat();
+
+    showThinking();
+
+    sendButton.disabled = true;
+
+    statusText.textContent =
+        isPersian
+        ? "NOVA در حال فکر کردن است..."
+        : "NOVA is thinking...";
+
+    try {
+
+        const response =
+        await fetch(API_URL, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                message: text
+            })
+
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                "HTTP " + response.status
+            );
+        }
+
+        const data =
+        await response.json();
+
+        removeThinking();
+
+        if (
+            data.success &&
+            data.reply
+        ) {
+
+            addMessage(
+                formatResponse(data.reply),
+                "nova-message"
+            );
+
+            saveChat();
+
+            statusText.textContent =
+                isPersian
+                ? "NOVA آنلاین است"
+                : "NOVA is online";
+
+            if (voiceOutputEnabled) {
+                speak(data.reply);
+            }
+
+        } else {
+
+            addMessage(
+                isPersian
+                ? "متأسفم، NOVA نتونست پاسخ بده."
+                : "Sorry, NOVA couldn't process the message.",
+                "nova-message"
+            );
+
+            statusText.textContent =
+                isPersian
+                ? "خطا"
+                : "Error";
+
+            console.error(data);
+        }
+
+    } catch (error) {
+
+        removeThinking();
+
+        console.error(
+            "NOVA connection error:",
+            error
+        );
+
+        addMessage(
+            isPersian
+            ? "اتصال به NOVA برقرار نشد."
+            : "NOVA could not be reached.",
+            "nova-message"
+        );
+
+        statusText.textContent =
+            isPersian
+            ? "خطای اتصال"
+            : "Connection error";
+
+    } finally {
+
+        sendButton.disabled = false;
+
+        input.focus();
+
+    }
+}
+
+
+/* ================================
+   ADD MESSAGE
+================================ */
+
+function addMessage(
+    text,
+    className
+) {
+
+    const message =
+    document.createElement("div");
+
+    message.className =
+        "message " + className;
+
+    message.innerHTML =
+        text;
+
+    chat.appendChild(message);
+
+    chat.scrollTop =
+        chat.scrollHeight;
+}
+
+
+/* ================================
+   THINKING
+================================ */
+
+function showThinking() {
+
+    const thinking =
+    document.createElement("div");
+
+    thinking.id =
+        "thinking";
+
+    thinking.className =
+        "message nova-message thinking";
+
+    thinking.innerHTML =
+        "<span></span>" +
+        "<span></span>" +
+        "<span></span>";
+
+    chat.appendChild(thinking);
+
+    chat.scrollTop =
+        chat.scrollHeight;
+}
+
+
+function removeThinking() {
+
+    const thinking =
+    document.getElementById(
+        "thinking"
+    );
+
+    if (thinking) {
+        thinking.remove();
+    }
+}
+
+
+/* ================================
+   HTML SAFETY
+================================ */
+
+function escapeHTML(text) {
+
+    return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+
+function formatResponse(text) {
+
+    return escapeHTML(text)
+        .replace(/\n/g, "<br>");
+
+}
+
+
+/* ================================
+   CLEAR CHAT
+================================ */
+
+function clearChat() {
+
+    const confirmed =
+        confirm(
+            isPersian
+            ? "همه‌ی تاریخچه‌ی چت پاک شود؟"
+            : "Clear the entire chat history?"
+        );
+
+    if (!confirmed) {
+        return;
+    }
+
+    localStorage.removeItem(
+        "nova_chat_history"
+    );
+
+    chat.innerHTML = "";
+
+    addMessage(
+        isPersian
+        ? "سلام. من NOVA هستم. 🤖<br>آماده‌ام."
+        : "Hello. I'm NOVA. 🤖<br>I'm ready.",
+        "nova-message"
+    );
+}
+
+
+/* ================================
+   SAVE CHAT
+================================ */
+
+function saveChat() {
+
+    const messages =
+    Array.from(
+        chat.querySelectorAll(".message:not(#thinking)")
+    ).map(message => ({
+
+        text: message.innerHTML,
+
+        className: message.className
+
+    }));
+
+    localStorage.setItem(
+        "nova_chat_history",
+        JSON.stringify(messages)
+    );
+}
+
+
+/* ================================
+   LOAD CHAT
+================================ */
+
+function loadChat() {
+
+    const saved =
+    localStorage.getItem(
+        "nova_chat_history"
+    );
+
+    if (!saved) {
+
+        addMessage(
+            "Hello. I'm NOVA. 🤖<br>" +
+            "My AI core is online.",
+            "nova-message"
+        );
+
+        return;
+    }
+
+    try {
+
+        const messages =
+        JSON.parse(saved);
+
+        messages.forEach(message => {
+
+            addMessage(
+                message.text,
+                message.className
+            );
+
+        });
+
+    } catch {
+
+        addMessage(
+            "Hello. I'm NOVA. 🤖",
+            "nova-message"
+        );
+
+    }
+}
+
+
+/* ================================
+   VOICE INPUT
+================================ */
+
+function startVoiceInput() {
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+
+        alert(
+            isPersian
+            ? "مرورگر شما از تشخیص صدا پشتیبانی نمی‌کند."
+            : "Your browser does not support voice recognition."
+        );
+
+        return;
+    }
+
+    const recognition =
+        new SpeechRecognition();
+
+    recognition.lang =
+        isPersian
+        ? "fa-IR"
+        : "en-US";
+
+    recognition.interimResults =
+        false;
+
+    recognition.continuous =
+        false;
+
+    voiceButton.classList.add(
+        "active"
+    );
+
+    statusText.textContent =
+        isPersian
+        ? "در حال گوش دادن..."
+        : "Listening...";
+
+    recognition.start();
+
+    recognition.onresult =
+        function(event) {
+
+            const transcript =
+            event.results[0][0].transcript;
+
+            input.value =
+                transcript;
+
+            voiceButton.classList.remove(
+                "active"
+            );
+
+            statusText.textContent =
+                isPersian
+                ? "NOVA آنلاین است"
+                : "NOVA is online";
+
+            sendMessage();
+
+        };
+
+    recognition.onerror =
+        function(error) {
+
+            console.error(
+                "Voice error:",
+                error
+            );
+
+            voiceButton.classList.remove(
+                "active"
+            );
+
+            statusText.textContent =
+                isPersian
+                ? "خطای صدا"
+                : "Voice error";
+
+        };
+
+    recognition.onend =
+        function() {
+
+            voiceButton.classList.remove(
+                "active"
+            );
+
+        };
+}
+
+
+/* ================================
+   VOICE OUTPUT
+================================ */
+
+function speak(text) {
+
+    if (
+        !("speechSynthesis" in window)
+    ) {
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const cleanText =
+        text.replace(
+            /<[^>]*>/g,
+            " "
+        );
+
+    const utterance =
+        new SpeechSynthesisUtterance(
+            cleanText
+        );
+
+    utterance.lang =
+        isPersian
+        ? "fa-IR"
+        : "en-US";
+
+    utterance.rate = 1;
+
+    utterance.pitch = 1;
+
+    speechSynthesis.speak(
+        utterance
+    );
+}
+
+
+function toggleVoiceOutput() {
+
+    voiceOutputEnabled =
+        !voiceOutputEnabled;
+
+    soundButton.classList.toggle(
+        "active",
+        voiceOutputEnabled
+    );
+
+    if (!voiceOutputEnabled) {
+        speechSynthesis.cancel();
+    }
+
+}
+
+
+/* ================================
+   ENTER KEY
+================================ */
+
+input.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Enter"
+        ) {
+
+            event.preventDefault();
+
+            sendMessage();
+
+        }
+
+    }
+);
+
+
+/* ================================
+   LANGUAGE
+================================ */
+
+function toggleLanguage() {
+
+    isPersian =
+        !isPersian;
+
+    const title =
+    document.getElementById(
+        "welcomeTitle"
+    );
+
+    const text =
+    document.getElementById(
+        "welcomeText"
+    );
+
+    if (isPersian) {
+
+        document.documentElement.lang =
+            "fa";
+
+        document.documentElement.dir =
+            "rtl";
+
+        title.textContent =
+            "هوش، از نو تصورشده.";
+
+        text.textContent =
+            "راهی جدید برای فکر کردن، یاد گرفتن و خلق کردن.";
+
+        input.placeholder =
+            "با NOVA صحبت کن...";
+
+        statusText.textContent =
+            "NOVA آنلاین است";
+
+    } else {
+
+        document.documentElement.lang =
+            "en";
+
+        document.documentElement.dir =
+            "ltr";
+
+        title.textContent =
+            "Intelligence, Reimagined.";
+
+        text.textContent =
+            "A new way to think, learn and create.";
+
+        input.placeholder =
+            "Talk to NOVA...";
+
+        statusText.textContent =
+            "NOVA is online";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+```
